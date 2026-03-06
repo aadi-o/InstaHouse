@@ -1,15 +1,22 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
+import { fileURLToPath } from "url";
 import { GoogleGenAI, Type } from "@google/genai";
 import { ApifyClient } from 'apify-client';
 import dotenv from "dotenv";
 
 dotenv.config();
 
-const APIFY_TOKEN = "apify_api_A1cktyDEvVrNJienDQ4oBcE074qFxl0VZP6b";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const APIFY_TOKEN = process.env.APIFY_TOKEN;
+if (!APIFY_TOKEN) {
+  console.warn("[Apify] Warning: APIFY_TOKEN is not set in environment variables.");
+}
 const apifyClient = new ApifyClient({
-  token: APIFY_TOKEN,
+  token: APIFY_TOKEN || "",
 });
 
 async function startServer() {
